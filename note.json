@@ -1,0 +1,50 @@
+{
+  "name": "Signals",
+  "paper": "Saldarriaga et al. • Heterogeneity of patient preferences for long-acting HIV treatment among people with HIV in Kenya • 2026",
+  "pmc": "13640194",
+  "url": "https://link.springer.com/article/10.1186/s12879-026-13927-x",
+  "other": "US preference study • Saldarriaga et al. 2025, Figure 2",
+  "second": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11841254/",
+  "headline": "Do the same labels mean the same thing?",
+  "lead": "The three Kenyan preference groups line up best with their US namesakes when each group gets one partner. Let groups share a partner and the Kenyan implant group sits closer to the US oral group than to the US implant group.",
+  "context": "Two surveys asked people living with HIV about hypothetical long-acting treatments. Both found three groups. I compared the importance each group assigned to six features, including dosing frequency, location and the combination of delivery mode and pain.",
+  "model": "Each row in Figure 2 becomes a six-part profile. Divide each value by its profile total to remove rounding drift. Total variation (TV) is half the sum of absolute differences. A distance of 15.4 on a 100-point scale means that, on average, 15.4 points of importance would have to move to make paired profiles coincide. I give each group equal weight and search all six assignments. I = implant, J = injection or oral, O = oral-centered. The US O class also included daily therapy. Read each code as the US partners for Kenya I, J, O in that order.",
+  "checks": "IJO wins by 2.51 points. It also wins under Hellinger distance (Euclidean distance of square roots divided by √2) and in all 10,000 half-point perturbations. Removing mode × pain flips the first two partners by just 0.19 points. Removing any other feature keeps IJO. The sensitivity slider scales mode × pain before renormalizing each profile.",
+  "limit": "These are rounded chart values read from the two published Figure 2 panels. Relative importance measures strength, not direction. A shared high score can conceal opposing preferences. The classes were estimated separately. Independent uniform jitter tests rounding and transcription sensitivity only. Individual responses and estimation covariance were unavailable.",
+  "chart": "All six assignments",
+  "bars": [
+    [
+      "IJO",
+      15.404
+    ],
+    [
+      "IOJ",
+      17.916
+    ],
+    [
+      "OIJ",
+      21.08
+    ],
+    [
+      "OJI",
+      21.292
+    ],
+    [
+      "JIO",
+      22.193
+    ],
+    [
+      "JOI",
+      24.916
+    ]
+  ],
+  "axis": "Mean TV × 100  ·  shorter is closer",
+  "slider": "Mode × pain retained (%)",
+  "default": 100,
+  "labels": [
+    "Best pairing",
+    "Mean TV × 100",
+    "Lead in points"
+  ],
+  "extra": "The slider is exploratory. At zero, the other five attributes determine the match."
+}
